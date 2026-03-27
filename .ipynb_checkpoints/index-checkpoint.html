@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAWMS | Bangkok Asset & Wealth Management Society</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --theme-blue: #0A2647;
+            --theme-blue-light: #144272; 
+            --theme-accent: #205295;     
+            --theme-teal: #2C7483;       
+            --theme-gold: #C5A059;
+            
+            --text-dark: #111827;
+            --text-light: #4B5563;
+            --white: #FFFFFF;
+            --off-white: #F9FAFB;
+            --bg-light-blue: #F3F4F6;
+        }
+
+        /* --- GLOBAL STYLES --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: var(--text-dark); 
+            line-height: 1.7; 
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        h1, h2, h3, h4, .logo, .hero-label, .footer-logo {
+            font-family: 'Playfair Display', serif;
+        }
+
+        a { text-decoration: none; transition: 0.3s; }
+        ul { list-style: none; }
+        
+        /* --- ANIMATIONS --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- NAVBAR --- */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--theme-blue);
+            letter-spacing: -0.5px;
+            text-transform: uppercase;
+            z-index: 1002;
+        }
+        
+        /* Desktop Nav */
+        .nav-links { display: flex; gap: 2.5rem; align-items: center; }
+        .nav-links li a {
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .nav-links li a:hover { color: var(--theme-blue); }
+        
+        .cta-btn {
+            background: var(--theme-blue);
+            color: white !important;
+            padding: 0.8rem 1.8rem;
+            border-radius: 2px;
+            font-weight: 600;
+            font-size: 0.85rem !important;
+        }
+        .cta-btn:hover { background: var(--theme-blue-light); }
+
+        /* Mobile Menu Button */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 1002;
+        }
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--theme-blue);
+            transition: 0.3s;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(10, 38, 71, 0.92), rgba(10, 38, 71, 0.85)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 1rem;
+            margin-top: 60px;
+        }
+        .hero-content { opacity: 0; animation: fadeUp 1s ease-out forwards; max-width: 800px; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        .hero-label {
+            display: inline-block;
+            border: 1px solid var(--theme-gold);
+            padding: 8px 20px;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            color: var(--theme-gold);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+        .hero-content h1 { font-size: 3.8rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.1; }
+        .hero-content p { font-size: 1.3rem; margin-bottom: 2.5rem; opacity: 0.9; font-weight: 300; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        /* --- SECTIONS COMMON --- */
+        section { padding: 6rem 2rem; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 5rem; }
+        .section-title { font-size: 3rem; font-weight: 700; color: var(--theme-blue); margin-bottom: 1rem; }
+        .section-subtitle { color: var(--text-light); max-width: 700px; margin: 0 auto; font-size: 1.15rem; font-weight: 300; }
+
+        /* --- MEMBER PROFILES --- */
+        .members-section { background: var(--bg-light-blue); }
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        /* Extended members container logic */
+        #extended-members-container {
+            display: none; 
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        #extended-members-container.active-grid {
+            opacity: 1;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 4px;
+            overflow: visible;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+            transition: 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            margin-top: 60px;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .member-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+        
+        .member-top-banner {
+            height: 90px;
+            background: linear-gradient(135deg, var(--theme-blue), #1B3B5F);
+            border-radius: 4px 4px 0 0;
+            position: relative;
+        }
+        
+        .member-img-container {
+            width: 130px;
+            height: 130px;
+            background: white;
+            border-radius: 50%;
+            padding: 5px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -65px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .member-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top;
+            background-color: #f0f0f0;
+        }
+        
+        .member-content {
+            padding: 4rem 2rem 2.5rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .member-name { font-size: 1.6rem; font-weight: 700; color: var(--theme-blue); margin-bottom: 0.2rem; }
+        .member-role-club { font-family: 'Inter', sans-serif; font-size: 0.8rem; color: var(--theme-gold); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1.5rem; min-height: 25px; }
+        
+        .intern-details {
+            text-align: left;
+            margin-bottom: 1.5rem;
+            background: #F8FAFC;
+            padding: 1.2rem;
+            border-left: 3px solid var(--theme-teal);
+            font-size: 0.9rem;
+        }
+        .experience-list {
+            list-style: none;
+            padding: 0;
+        }
+        .experience-list li {
+            margin-bottom: 8px;
+            line-height: 1.3;
+            color: #4B5563;
+            display: flex;
+            align-items: start;
+        }
+        .experience-list li::before {
+            content: "•";
+            color: var(--theme-blue);
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        /* See All Button */
+        .see-more-container {
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .see-more-btn {
+            background: transparent;
+            color: var(--theme-blue);
+            border: 2px solid var(--theme-blue);
+            padding: 1rem 3rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+        .see-more-btn:hover {
+            background: var(--theme-blue);
+            color: white;
+        }
+
+
+        /* --- EVENTS --- */
+        .event-feature {
+            background: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+            border: 1px solid #eee;
+        }
+        .event-img {
+            flex: 1;
+            min-width: 300px;
+            background-image: linear-gradient(135deg, var(--theme-blue) 0%, #153e6b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            padding: 3rem;
+            position: relative;
+        }
+        .event-info { flex: 2; padding: 3.5rem; }
+        .date-badge {
+            background: var(--theme-gold);
+            color: white;
+            padding: 6px 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .event-link-btn {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 10px 24px;
+            border: 1px solid var(--theme-blue);
+            color: var(--theme-blue);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .event-link-btn:hover { background: var(--theme-blue); color: white; }
+        
+        /* --- FOOTER --- */
+        footer { background: var(--theme-blue); color: white; padding: 5rem 2rem 2rem; text-align: center; }
+        .footer-logo { font-size: 2.5rem; margin-bottom: 1rem; display: block; font-weight: 700; }
+        
+        /* --- MOBILE RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links {
+                position: absolute; right: 0px; top: 70px; background: white;
+                flex-direction: column; width: 100%; text-align: center; gap: 0;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1); max-height: 0; overflow: hidden;
+                transition: max-height 0.3s ease-in-out;
+            }
+            .nav-links.active { max-height: 400px; }
+            .nav-links li { width: 100%; }
+            .nav-links li a { display: block; padding: 1.5rem; border-bottom: 1px solid #f0f0f0; }
+            .cta-btn { margin: 1.5rem auto; display: inline-block; }
+            .hero-content h1 { font-size: 2.5rem; }
+            section { padding: 4rem 1.5rem; }
+            .member-grid, #extended-members-container { grid-template-columns: 1fr; }
+            .event-feature { flex-direction: column; }
+            .event-img { min-height: 200px; padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">BAWMS</div>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#mission" onclick="toggleMenu()">Mission</a></li>
+                <li><a href="#members" onclick="toggleMenu()">People</a></li>
+                <li><a href="#events" onclick="toggleMenu()">Events</a></li>
+                <li><a href="https://www.linkedin.com/company/chula-wealth-management-club" target="_blank" class="cta-btn" onclick="toggleMenu()">LinkedIn Updates</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="hero-label">Vision</span>
+            <h1>Leading the Next Generation of Asset & Wealth Management</h1>
+            <p>Connecting Chulalongkorn University's brightest minds with global financial opportunities.</p>
+        </div>
+    </section>
+
+    <section id="mission">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">What is BAWMS?</h2>
+                <p class="section-subtitle">
+                    A student-led platform founded by a group of students from Chulalongkorn University. We aim to be a space for learning, meaningful networking, and thoughtful perspective.
+                </p>
+            </div>
+            <div class="reveal" style="background: white; padding: 3rem; border-left: 5px solid var(--theme-teal); box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                <h3 style="color:var(--theme-blue); margin-bottom:1rem; font-size: 1.8rem;">Our Mission</h3>
+                <p style="font-size:1.1rem; margin-bottom:1.5rem; font-family: 'Playfair Display', serif;">To empower the next generation with knowledge, hands-on experience, exclusive networks, and global opportunities.</p>
+                <p style="font-style:italic; color:#666; font-size: 1rem;">"We believe that managing wealth and assets is not just for professionals, but a critical skill for everyone seeking to build a secure and purposeful future."</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="members" class="members-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Our Team</h2>
+                <p class="section-subtitle">Building a sustainable pipeline of globally competitive talent.</p>
+            </div>
+
+            <div id="core-members-container" class="member-grid"></div>
+
+            <div id="extended-members-container" class="member-grid"></div>
+
+            <div class="see-more-container">
+                <button class="see-more-btn" onclick="toggleMembers()" id="toggleBtn">See All Members</button>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="events">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">Exclusive Insights</h2>
+                <p class="section-subtitle">Connecting members with industry leaders.</p>
+            </div>
+            
+            <div class="event-feature reveal">
+                <div class="event-img">
+                    <div style="text-align:center;">
+                        <h3 style="font-size:2.2rem; font-family: 'Playfair Display', serif;">J.P. Morgan</h3>
+                        <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">Asset Management</p>
+                    </div>
+                </div>
+                <div class="event-info">
+                    <span class="date-badge">JAN 8, 2026</span>
+                    <h3 style="margin-top:5px; margin-bottom:15px; color:var(--theme-blue); font-size: 1.8rem;">Regional Insights from J.P. Morgan Asset Management</h3>
+                    <p style="color:#666; font-size:1rem; margin-bottom:1.5rem;">Join us for a deep dive into career insights in Global Asset Management and a discussion on the Southeast Asia & India landscape.</p>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <strong style="color:var(--theme-teal); display: block; margin-bottom: 5px;">Key Speaker:</strong>
+                        <span style="font-size:1.1rem; font-weight: 600; color: var(--text-dark);">K. Anis Tiasiri</span>
+                        <div style="font-size:0.9rem; color:#666;">Executive Director, Head of Southeast Asia & India Intermediaries</div>
+                    </div>
+
+                    <a href="https://www.instagram.com/p/DS-I-yeEgLV" target="_blank" class="event-link-btn">View Event Details &rarr;</a>
+                </div>
+            </div>
+
+            <div class="event-feature reveal">
+                <div class="event-img">
+                    <div style="text-align:center;">
+                        <h3 style="font-size:2.2rem; font-family: 'Playfair Display', serif;">SCB Julius Bär</h3>
+                        <p style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">Private Banking</p>
+                    </div>
+                </div>
+                <div class="event-info">
+                    <span class="date-badge">DEC 9, 2025</span>
+                    <h3 style="margin-top:5px; margin-bottom:15px; color:var(--theme-blue); font-size: 1.8rem;">Future of Wealth: Investment & Private Banking</h3>
+                    <p style="color:#666; font-size:1rem; margin-bottom:1.5rem;">A walkthrough of how a private bank operates, covering Asian family succession, estate planning, and family offices.</p>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <strong style="color:var(--theme-teal); display: block; margin-bottom: 5px;">Key Speakers:</strong>
+                        <ul style="margin-top:5px; font-size:0.95rem; color:#555;">
+                            <li>• K. Adrian Mazenauer (CEO)</li>
+                            <li>• K. Kean Tan (Head of Investment Solutions)</li>
+                            <li>• K. Varisa Labanukrom (Team Head Wealth Mgmt)</li>
+                        </ul>
+                    </div>
+
+                    <a href="https://www.instagram.com/p/DR2Ckl6kunk" target="_blank" class="event-link-btn">View Event Details &rarr;</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-logo">BAWMS</span>
+        <p>Bangkok Asset & Wealth Management Society</p>
+        <div class="footer-links" style="margin-top:2rem;">
+            <a href="#" style="color: rgba(255,255,255,0.7); margin: 0 15px;">LinkedIn</a>
+            <a href="#" style="color: rgba(255,255,255,0.7); margin: 0 15px;">Instagram</a>
+            <a href="mailto:bawms.contact@gmail.com" style="color: rgba(255,255,255,0.7); margin: 0 15px;">Contact Us</a>
+        </div>
+        <p style="margin-top:3rem; font-size:0.8rem; opacity:0.5; font-family: 'Inter', sans-serif;">&copy; 2026 BAWMS. All rights reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
